@@ -1,0 +1,73 @@
+summary: >
+  Infraestructura que convierte sitios web en endpoints API estructurados
+  mediante crawling, extracción, limpieza y normalización de datos,
+  permitiendo que aplicaciones, automatizaciones y productos data-driven
+  consuman datos web de forma confiable.
+
+goals:
+  - Convertir datos web no estructurados en endpoints API estructurados
+  - Automatizar el pipeline crawl → extract → normalize → JSON
+  - Proveer contratos de salida estables para consumo por apps y automatizaciones
+  - Permitir generación reproducible e idempotente del scaffold del proyecto
+  - Reducir la necesidad de scraping manual frágil
+
+users:
+  primary:
+    - desarrolladores de automatización
+    - builders de herramientas SaaS de nicho
+    - creadores de comparadores de precios o servicios data-driven
+  secondary:
+    - equipos de integración API
+    - experimentadores de bots y agentes inteligentes
+
+scope_in:
+  - rastrear sitios web objetivo
+  - extraer datos mediante extractores por dominio
+  - limpiar y normalizar los datos extraídos
+  - generar contratos de salida JSON estructurados
+  - exponer endpoints API consumibles por apps y automatizaciones
+  - ejecutar pipeline reproducible basado en inputs (video → transcript → análisis)
+  - generar scaffold idempotente del proyecto
+
+scope_out:
+  - construir aplicaciones consumidoras finales (comparadores, bots, SaaS)
+  - scraping manual o scripts ad-hoc sin pipeline
+  - plataformas completas de data warehouse o analytics
+  - interfaces de usuario para exploración de datos
+
+constraints:
+  technical:
+    - los cambios en HTML pueden romper los extractores
+    - se requieren extractores específicos por dominio
+    - el pipeline debe ser reproducible e idempotente
+    - el contrato JSON de salida debe mantenerse estable
+  operational:
+    - se necesita scheduler para crawling recurrente
+    - se requieren pruebas y smoke tests para validar extracción
+  compliance:
+    - respetar protecciones anti-bot
+    - evaluar restricciones de términos de servicio de las fuentes
+
+milestones:
+  - name: Source_and_Scope_Validation
+    description: confirmar dominios iniciales soportados y validar pipeline transcript → análisis
+  - name: Core_Architecture_Definition
+    description: definir contratos JSON, crawler principal y pipeline de normalización
+  - name: Operational_Pipeline
+    description: implementar scheduler, extractores por dominio y endpoints API
+  - name: Quality_and_Stability
+    description: añadir smoke tests, validación de schema y asegurar reproducibilidad del pipeline
+
+risks:
+  - protecciones anti-bot que bloqueen el crawling
+  - restricciones de términos de servicio en fuentes de datos
+  - cambios en HTML que rompan extractores
+  - dependencia en extractores específicos por dominio
+  - deriva o ruptura del contrato JSON entre versiones
+
+open_questions:
+  - qué dominios o sitios web serán soportados inicialmente
+  - cómo se mitigarán bloqueos anti-bot
+  - qué frecuencia de crawling deberá soportar el scheduler
+  - si los endpoints se generarán dinámicamente o se configurarán manualmente
+  - qué autenticación y rate limiting expondrá la API

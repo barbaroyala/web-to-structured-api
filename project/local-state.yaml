@@ -1,0 +1,22 @@
+﻿env:
+  project_slug: web-to-structured-api
+  root: .
+  verify_script: ops/verify.ps1
+  shell: pwsh
+  encoding: utf-8-no-bom
+
+last_changeset_id: null
+
+policies:
+  source_of_truth: project-spec.yaml
+  require_explicit_utf8: true
+  disallow_out_file_for_structured_content: true
+  version_all_artifacts_by_id: true
+  changeset_dir: ops/changesets
+  runlog_dir: ops/logs
+  context_pack_dir: ops/packs
+  require_verify_step: true
+  require_id_match_between_cli_and_changeset: true
+  preserve_scope_boundaries: true
+  stable_contracts_only: true
+  idempotent_directory_creation: true
